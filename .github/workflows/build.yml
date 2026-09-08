@@ -54,7 +54,7 @@ jobs:
                     --parameters 'commands=[
                         "docker pull ghcr.io/youssef080808/brawl-api:latest",
                         "docker rm -f brawl-api",
-                        "docker run -d --name brawl-api --restart unless-stopped -p 127.0.0.1:8000:8000 --env-file /etc/brawl-api.env -v /home/ec2-user/brawl-data:/data ghcr.io/youssef080808/brawl-api:latest"
+                        "docker run -d --name brawl-api --restart unless-stopped -p 8000:8000 --env-file /home/ec2-user/brawl-api.env -v /home/ec2-user/brawl-data:/data ghcr.io/youssef080808/brawl-api:latest"
                     ]'
 
 
