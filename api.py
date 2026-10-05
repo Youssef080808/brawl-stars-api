@@ -102,7 +102,7 @@ def get_record(tag: str, last: int = Query(100, ge=1, le=1000), mode: str|None=N
 # Per brawler win/draw/loss breakdown over a player's recent battles
 @app.get("/players/{tag}/brawlers")
 def get_brawlers(tag: str, last: int = Query(100, ge=1, le=10000), 
-                 top: int = Query(5, ge=1, le=20),
+                 top: int = Query(5, ge=1, le=107),
                  min_matches: int = Query(10, ge=1),
                  mode: str | None = None, map: str | None = None,
                  type: str | None = None 
