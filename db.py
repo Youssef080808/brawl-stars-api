@@ -134,8 +134,3 @@ def mark_polled(tag):
     conn.execute("UPDATE players SET last_polled = ? WHERE tag = ?", (dt.datetime.now(dt.timezone.utc).isoformat(), tag))
     conn.commit()
     conn.close()
-
-# Runs db_init() when you run file directly
-#if __name__ == "__main__":
-#    db_init()
-#    print(f"Database inialised at {DB_PATH}")

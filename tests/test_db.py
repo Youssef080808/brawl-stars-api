@@ -95,6 +95,14 @@ class TestDatabase(unittest.TestCase):
         players = db.get_tracked_players()
         self.assertEqual(len(players), 0)
 
+    def test_mark_polled(self):
+        db.add_player("#ME", "You")
+        players = db.get_tracked_players()
+        self.assertIsNone(players[0]["last_polled"])
+        db.mark_polled("#ME")
+        players = db.get_tracked_players()
+        self.assertIsNotNone(players[0]["last_polled"])
+
 
     
 
