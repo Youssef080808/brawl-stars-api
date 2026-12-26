@@ -36,5 +36,55 @@ class TestDatabase(unittest.TestCase):
 
         self.assertEqual(rows, 1)
         self.assertEqual(rows["trophies"], 10000)
-        self.assertEqual(rows["rankedElo"], 1000)
-        self.assertEqual(rows["rankedRankName"], "Master")
+        self.assertEqual(rows["ranked_elo"], 1000)
+        self.assertEqual(rows["rank_name"], "Master")
+        self.assertIsNone(rows["ranked_season_id"])
+
+    def test_add_player(self):
+        db.add_player("#ME", "You")
+
+        players = db.get_tracked_players()
+        
+        self.assertEqual(len(players), 1)
+        self.assertEqual(players[0]["name"], "You")
+        self.assertIsNone(players[0]["tag"], "#ME")
+
+    def test_insert_battle_twice(self):
+        row = make_row()
+        # insert battles return count of how many rows added to db
+        self.assertEqual(db.insert_battles(row), 1)
+        self.assertEqual(db.insert_battles(row), 0)
+
+    def test_insert_player_twice(self):
+        # check same name added twice
+        db.add_player("#ME", "You")
+        db.add_player("#ME", "You")
+        players = db.get_tracked_players()
+        self.assertEqual(len(players), 1)
+        self.assertEqual(players[0]["tag"], "#ME")
+        self.assertEqual(players[0]["name"], "You")
+
+        # check different names added, same tag
+        db.add_player("#ME", "You")
+        db.add_player("#ME", "Youssef")
+        players = db.get_tracked_players()
+        self.assertEqual(len(players), 1)
+        self.assertEqual(players[0]["tag"], "#ME")
+        self.assertEqual(players[0]["name"], "Youssef")
+
+    def test_remove_player(self):
+        db.add_player("#ME", "You")
+
+        # remove non existent player
+        db.remove_player("#OTHER")
+        players = db.get_tracked_players()
+        self.assertEqual(len(players), 1)
+
+        # remove current player
+        db.remove_player("#ME")
+        players = db.get_tracked_players()
+        self.assertEqual(len(players), 0)
+
+    
+
+        
