@@ -16,7 +16,7 @@ def _find_player(battle, tag):
 # Outcomes based on Showdown Placement
 _SHOWDOWN_RULES = {
     "soloShowdown" : {"win" : 4, "draw" : 5, "loss" : 6, "cap" : 10},#1-4=win,5=draw,6-10=loss
-    "duoShowdown"  : {"win" : 2, "draw" : 3, "loss" : 4, "cap" : 5}, #1-2=win,3-draw,4-5=loss
+    "duoShowdown"  : {"win" : 2, "draw" : 3, "loss" : 4, "cap" : 5}, #1-2=win,3=draw,4-5=loss
     "trioShowdown" : {"win" : 2, "draw" : 3, "loss" : 4, "cap" : 4}  #1-2=win,3=draw,4=loss
 }
 
@@ -29,7 +29,7 @@ def _outcome(battle):
         if rank is None:
             return None
         rules = _SHOWDOWN_RULES[mode]
-        if rank <= rules["win"]:
+        if rank <= rules["win"] and rank > 0:
             return "win"
         elif rank == rules["draw"]:
             return "draw"
