@@ -97,7 +97,7 @@ class TestApi(unittest.TestCase):
         names = [b["brawler"] for b in res.json()]
         self.assertEqual(names, ["BO"])
 
-    # ---------- POST /players (Supercell is mocked) ----------
+    # POST /players (Supercell is mocked)
 
     @patch("api.poller.fetch_player")
     def test_register_player(self, mock_fetch):

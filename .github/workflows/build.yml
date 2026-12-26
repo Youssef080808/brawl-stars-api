@@ -8,7 +8,26 @@ on:
 
 # The workflow jobs
 jobs:
+    test:
+        runs-on: ubuntu-latest
+
+        steps:
+            # copy repo onto the new ubuntu machine
+            - name: Check out Repo
+              uses: actions/checkout@v4
+            
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                python-version: "3.11" # same as docker file
+            
+            - name: Install Dependecies
+              run:  pip install -r requirements.txt -r requirements-dev.txt
+            
+            - name: Run Tests
+              run: python3 -m unittest discover -s tests 
     build:
+        needs: test # build if test passes
 
         runs-on: ubuntu-latest
 
