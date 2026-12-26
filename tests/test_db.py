@@ -34,11 +34,11 @@ class TestDatabase(unittest.TestCase):
         rows = conn.execute("SELECT * FROM snapshots WHERE player_tag = ?", ("#ME",)).fetchall()
         conn.close()
 
-        self.assertEqual(rows, 1)
-        self.assertEqual(rows["trophies"], 10000)
-        self.assertEqual(rows["ranked_elo"], 1000)
-        self.assertEqual(rows["rank_name"], "Master")
-        self.assertIsNone(rows["ranked_season_id"])
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["trophies"], 10000)
+        self.assertEqual(rows[0]["ranked_elo"], 1000)
+        self.assertEqual(rows[0]["rank_name"], "Master")
+        self.assertIsNone(rows[0]["ranked_season_id"])
 
     def test_add_player(self):
         db.add_player("#ME", "You")
@@ -47,13 +47,23 @@ class TestDatabase(unittest.TestCase):
         
         self.assertEqual(len(players), 1)
         self.assertEqual(players[0]["name"], "You")
-        self.assertIsNone(players[0]["tag"], "#ME")
+        self.assertEqual(players[0]["tag"], "#ME")
 
     def test_insert_battle_twice(self):
         row = make_row()
         # insert battles return count of how many rows added to db
-        self.assertEqual(db.insert_battles(row), 1)
+        self.assertEqual(db.insert_battles([row]), 1)
+        self.assertEqual(db.insert_battles([row]), 0)
+
+    def test_insert_empty_battle(self):
+        row = []
         self.assertEqual(db.insert_battles(row), 0)
+
+    def test_two_battles(self):
+        row1 = make_row("20250825T174003.000Z")
+        row2 = make_row()
+        rows = [row1, row2]
+        self.assertEqual(db.insert_battles(rows), 2)
 
     def test_insert_player_twice(self):
         # check same name added twice
@@ -84,6 +94,7 @@ class TestDatabase(unittest.TestCase):
         db.remove_player("#ME")
         players = db.get_tracked_players()
         self.assertEqual(len(players), 0)
+
 
     
 
