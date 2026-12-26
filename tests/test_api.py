@@ -24,5 +24,19 @@ class TestApi(unittest.TestCase):
         self.assertEqual(res.status_code, 200)
         self.assertEqual(res.json()["status"], "ok")
 
-    def test_get_players(self):
-        pass
+    def test_get_unknown_player(self):
+        res = self.client.get("/players/ME")
+        self.assertEqual(res.status_code, 404)
+        self.assertEqual(res.json()["detail"], "player not tracked")
+
+    def test_get_player(self):
+        db.add_player("#ME", "You")
+        res = self.client.get("/players/ME")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["tag"], "#ME")
+        self.assertEqual(res.json()["name"], "You")
+        self.assertIsNone(res.json()["latest"])
+
+    
+
+        
