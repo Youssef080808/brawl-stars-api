@@ -53,6 +53,13 @@ class TestApi(unittest.TestCase):
         self.assertEqual(res.json()["name"], "You")
         self.assertIsNone(res.json()["latest"])
 
+    def test_delete_player(self):
+        db.add_player("#ME", "You")
+        res = self.client.delete("/players/ME")
+        self.assertEqual(res.status_code, 204)
+        players = db.get_tracked_players()
+        self.assertEqual(len(players), 0)
+
         # /record 
 
     def test_record_counts(self):
