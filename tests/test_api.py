@@ -60,6 +60,16 @@ class TestApi(unittest.TestCase):
         players = db.get_tracked_players()
         self.assertEqual(len(players), 0)
 
+    def test_get_players(self):
+        db.add_player("#ME", "You")
+        db.add_player("#HIM", "Hey")
+        res = self.client.get("/players")
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertEqual(len(data), 2)
+        players = [(data[0]["tag"], data[0]["name"]), (data[1]["tag"], data[1]["name"])]
+        self.assertCountEqual(players, [("#ME", "You"), ("#HIM", "Hey")])
+
         # /record 
 
     def test_record_counts(self):
